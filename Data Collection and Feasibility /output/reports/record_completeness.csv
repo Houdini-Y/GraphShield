@@ -1,0 +1,5 @@
+Source,Sampled Records,Complete Records,Incomplete Records,Record Completeness,Excluded Records
+cve_program,385,0,385,0.0,0
+nvd,385,0,385,0.0,0
+github_advisory,385,0,385,0.0,0
+osv,385,0,385,0.0,0
