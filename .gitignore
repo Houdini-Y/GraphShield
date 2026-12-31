@@ -1,0 +1,9 @@
+joern-cli/
+joern-cli.zip
+qemu.git/
+FFmpeg.git/
+*.zip
+training/artifacts/
+_pycache_/
+*.pyc
+.venv/
