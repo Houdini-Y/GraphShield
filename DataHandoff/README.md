@@ -8,16 +8,17 @@ C functions from qemu and FFmpeg, labelled vulnerable or safe, with a graph for 
 |---|---|
 | Review the 100 external pairs | `external_review/external_review_100.xlsx`, in Excel or Google Sheets. The first sheet explains how |
 | Train or test on code | `dataset/train.parquet`, `validation.parquet`, `test.parquet` |
-| Train on graphs | `graphs/shards/` |
+| Train or test on graphs | `graphs/train.parquet`, `validation.parquet`, `test.parquet` |
 | Run the later contrastive experiment | `contrastive/contrastive_train.parquet` |
 | Know how good the graphs are | `graphs/REPORT.md` |
+| Explain the graphs to someone | `examples/`, four pictures with a short guide |
 
 **What is in each folder**
 
 | Folder | Content |
 |---|---|
 | `dataset/` | 27,315 functions: 21,840 train, 2,733 validation, 2,742 test. Columns: `sample_id`, `code`, `label` (true = vulnerable). `metadata.parquet` has facts about each function, and `external_c.parquet` has pairs from other projects for final testing |
-| `graphs/` | The same functions as graphs. 110 files with up to 250 functions each. `settings.json` explains the numbers in `node_type` and `edge_type`; `quality.parquet` scores every graph |
+| `graphs/` | The same functions as graphs. `train.parquet`, `validation.parquet` and `test.parquet` hold the same functions, in the same order, as the files in `dataset/`. `shards/` holds the same graphs unsplit, in 110 files; use one or the other, not both. `settings.json` explains the numbers in `node_type` and `edge_type`; `quality.parquet` scores every graph |
 | `contrastive/` | 8,713 functions before and after their fix, all from train |
 | `external_review/` | 100 random external pairs, waiting for two reviewers |
 
@@ -34,12 +35,11 @@ C functions from qemu and FFmpeg, labelled vulnerable or safe, with a graph for 
 
 ```python
 import pandas as pd
-from pathlib import Path
 
 train = pd.read_parquet("dataset/train.parquet")
 print(train.shape)                       # (21840, 3)
 
-graphs = pd.concat(pd.read_parquet(f) for f in sorted(Path("graphs/shards").glob("*.parquet"))[:4])
+graphs = pd.read_parquet("graphs/validation.parquet")   # row i is the same function as row i of dataset/validation.parquet
 print(graphs[["sample_id", "split", "label", "quality"]].head())
 ```
 
